@@ -5,6 +5,10 @@ BitBrains is an IntelliJ Platform plugin for reviewing Bitbucket pull requests w
 
 BitBrains is not affiliated with or endorsed by Atlassian or JetBrains.
 
+**Built with AI.** The code, tests and documentation of this plugin were written by AI agents (Anthropic's Claude),
+directed by the author, who also tried it out in the IDE. It is provided as is, so please review it before relying on
+it.
+
 ## What it does
 
 - Lists, searches and filters the pull requests of the project's repository in a tool window.
