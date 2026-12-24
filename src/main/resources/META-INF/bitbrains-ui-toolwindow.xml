@@ -1,0 +1,47 @@
+<idea-plugin>
+    <extensionPoints>
+        <!-- Supplies the content of a pull request tab; the first registered factory is used. -->
+        <extensionPoint name="pullRequestTabContent"
+                        interface="org.willcodes.bitbrains.ui.toolwindow.PullRequestTabContentFactory"
+                        dynamic="true"/>
+    </extensionPoints>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Offered only while the project has a Bitbucket remote (see ToolWindowAvailabilityActivity). -->
+        <!-- Pull request tabs close from their close button, a middle click and the IDE's close-tab action. -->
+        <toolWindow id="BitBrains.PullRequests"
+                    anchor="left"
+                    canCloseContents="true"
+                    icon="/icons/bitbrains/pullRequests.svg"
+                    factoryClass="org.willcodes.bitbrains.ui.toolwindow.impl.PullRequestsToolWindowFactory"/>
+        <postStartupActivity implementation="org.willcodes.bitbrains.ui.toolwindow.impl.ToolWindowAvailabilityActivity"/>
+        <!-- Says what following a link could not open: a missing item, or an account that must sign in. -->
+        <notificationGroup id="BitBrains Links" displayType="BALLOON"
+                           bundle="messages.UiToolwindowBundle" key="notification.group.links"/>
+        <projectService serviceInterface="org.willcodes.bitbrains.core.links.ReviewNavigator"
+                        serviceImplementation="org.willcodes.bitbrains.ui.toolwindow.impl.PullRequestsReviewNavigator"/>
+        <projectService serviceInterface="org.willcodes.bitbrains.ui.toolwindow.ToolWindowTabs"
+                        serviceImplementation="org.willcodes.bitbrains.ui.toolwindow.impl.PullRequestsToolWindowTabs"/>
+    </extensions>
+
+    <actions resource-bundle="messages.UiToolwindowBundle">
+        <action id="BitBrains.ToolWindow.Accounts"
+                class="org.willcodes.bitbrains.ui.toolwindow.impl.OpenAccountsAction"/>
+        <!-- The tool window's options (gear) menu. -->
+        <group id="BitBrains.ToolWindow.Gear">
+            <reference ref="BitBrains.ToolWindow.Accounts"/>
+        </group>
+        <!-- Buttons in the tool window's title bar; other components add their actions here. -->
+        <group id="BitBrains.ToolWindow.Toolbar"/>
+    </actions>
+
+    <projectListeners>
+        <listener class="org.willcodes.bitbrains.ui.toolwindow.impl.RefreshOnToolWindowShown"
+                  topic="com.intellij.openapi.wm.ex.ToolWindowManagerListener"/>
+    </projectListeners>
+
+    <applicationListeners>
+        <listener class="org.willcodes.bitbrains.ui.toolwindow.impl.RefreshOnIdeActivated"
+                  topic="com.intellij.openapi.application.ApplicationActivationListener"/>
+    </applicationListeners>
+</idea-plugin>

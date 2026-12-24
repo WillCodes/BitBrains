@@ -1,0 +1,20 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Where to paste a review request copied for an agent. -->
+        <notificationGroup id="BitBrains Agent Review" displayType="BALLOON"
+                           bundle="messages.AgentHandoffBundle" key="notification.group"/>
+    </extensions>
+
+    <actions resource-bundle="messages.AgentHandoffBundle">
+        <!-- In the details view's review actions, before copying the link, as an icon like the rest of its row. -->
+        <action id="BitBrains.Handoff.ReviewWithAgent" class="org.willcodes.bitbrains.agent.handoff.impl.ReviewWithAgentAction">
+            <add-to-group group-id="BitBrains.Actions.Review" anchor="before" relative-to-action="BitBrains.Actions.CopyLink"/>
+        </action>
+        <!-- At the top of the pull request list's context menu, set off from the review actions below it. -->
+        <group id="BitBrains.Handoff.ListPopup">
+            <reference ref="BitBrains.Handoff.ReviewWithAgent"/>
+            <separator/>
+            <add-to-group group-id="BitBrains.Actions.ListPopup" anchor="first"/>
+        </group>
+    </actions>
+</idea-plugin>

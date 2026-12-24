@@ -1,0 +1,6 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.api.BitbucketApiFactory"
+                            serviceImplementation="org.willcodes.bitbrains.core.api.impl.BitbucketApiFactoryImpl"/>
+    </extensions>
+</idea-plugin>

@@ -1,0 +1,30 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- What background checks found on pull requests: one notification per check. -->
+        <notificationGroup id="BitBrains Activity" displayType="BALLOON"
+                           bundle="messages.UiNotificationsBundle" key="notification.group.activity"/>
+        <!-- The answer to "check now" when it found nothing or could not check. -->
+        <notificationGroup id="BitBrains Activity Check" displayType="BALLOON"
+                           bundle="messages.UiNotificationsBundle" key="notification.group.check"/>
+        <postStartupActivity implementation="org.willcodes.bitbrains.ui.notifications.impl.ReviewNotifierStartupActivity"/>
+        <statusBarWidgetFactory id="BitBrains.WaitingReviews"
+                                implementation="org.willcodes.bitbrains.ui.notifications.impl.WaitingReviewsWidgetFactory"/>
+        <projectConfigurable parentId="org.willcodes.bitbrains.settings"
+                             id="org.willcodes.bitbrains.settings.notifications"
+                             instance="org.willcodes.bitbrains.ui.notifications.impl.NotificationSettingsConfigurable"
+                             nonDefaultProject="true"
+                             bundle="messages.UiNotificationsBundle"
+                             key="settings.title"/>
+    </extensions>
+
+    <actions resource-bundle="messages.UiNotificationsBundle">
+        <action id="BitBrains.Notifications.CheckNow" class="org.willcodes.bitbrains.ui.notifications.impl.CheckNowAction">
+            <add-to-group group-id="BitBrains.ToolWindow.Gear" anchor="last"/>
+        </action>
+    </actions>
+
+    <applicationListeners>
+        <listener class="org.willcodes.bitbrains.ui.notifications.impl.RefreshViewsOnActivation"
+                  topic="com.intellij.openapi.application.ApplicationActivationListener"/>
+    </applicationListeners>
+</idea-plugin>

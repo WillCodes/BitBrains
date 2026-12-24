@@ -1,0 +1,10 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="BitBrains Review" displayType="BALLOON"
+                           bundle="messages.UiReviewBundle" key="notification.group.review"/>
+    </extensions>
+
+    <actions resource-bundle="messages.UiReviewBundle">
+        <action id="BitBrains.Review.TriageDrafts" class="org.willcodes.bitbrains.ui.review.impl.TriageDraftsAction"/>
+    </actions>
+</idea-plugin>

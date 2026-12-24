@@ -1,0 +1,28 @@
+<idea-plugin>
+    <extensionPoints>
+        <!-- Adds controls to the comment action slots of every view that writes comments, such as tasks. -->
+        <extensionPoint name="commentActions"
+                        interface="org.willcodes.bitbrains.ui.comment.CommentActionsContributor"
+                        dynamic="true"/>
+        <!-- Turns words in comment text and descriptions into links, such as issue keys, with what their hover shows. -->
+        <extensionPoint name="commentTextLinks"
+                        interface="org.willcodes.bitbrains.ui.comment.CommentTextLinks"
+                        dynamic="true"/>
+    </extensionPoints>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <completion.confidence language="any" order="first" implementationClass="org.willcodes.bitbrains.ui.comment.impl.MentionCompletionConfidence"/>
+    </extensions>
+
+    <!-- What a comment's own controls do, for the comment the focus is in. -->
+    <actions resource-bundle="messages.UiCommentBundle">
+        <action id="BitBrains.Comment.New" class="org.willcodes.bitbrains.ui.comment.impl.NewCommentAction"/>
+        <action id="BitBrains.Comment.Reply" class="org.willcodes.bitbrains.ui.comment.impl.ReplyToCommentAction"/>
+        <action id="BitBrains.Comment.Edit" class="org.willcodes.bitbrains.ui.comment.impl.EditCommentAction"/>
+        <action id="BitBrains.Comment.Delete" class="org.willcodes.bitbrains.ui.comment.impl.DeleteCommentAction"/>
+        <action id="BitBrains.Comment.Resolve" class="org.willcodes.bitbrains.ui.comment.impl.ResolveThreadAction"/>
+        <action id="BitBrains.Comment.Reopen" class="org.willcodes.bitbrains.ui.comment.impl.ReopenThreadAction"/>
+        <action id="BitBrains.Comment.Publish" class="org.willcodes.bitbrains.ui.comment.impl.PublishCommentDraftAction"/>
+        <action id="BitBrains.Comment.AddTask" class="org.willcodes.bitbrains.ui.comment.impl.AddTaskToCommentAction"/>
+    </actions>
+</idea-plugin>

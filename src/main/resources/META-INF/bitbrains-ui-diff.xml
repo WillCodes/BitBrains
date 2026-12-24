@@ -1,0 +1,68 @@
+<idea-plugin>
+    <extensionPoints>
+        <!-- Adds comment writing to pull request diffs: gutter offers at lines and components below lines. -->
+        <extensionPoint name="diffCommentControls"
+                        interface="org.willcodes.bitbrains.ui.diff.DiffCommentControlsProvider"
+                        dynamic="true"/>
+    </extensionPoints>
+
+    <extensions defaultExtensionNs="org.willcodes.BitBrains">
+        <pullRequestDiffOpener implementation="org.willcodes.bitbrains.ui.diff.impl.PullRequestDiffOpenerImpl"/>
+        <diffCommentControls id="writing" order="last" implementation="org.willcodes.bitbrains.ui.diff.impl.WritingDiffControlsProvider"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <diff.DiffExtension implementation="org.willcodes.bitbrains.ui.diff.impl.PullRequestDiffExtension"/>
+        <!-- Names the pull request to actions run in its diff. -->
+        <uiDataRule implementation="org.willcodes.bitbrains.ui.diff.impl.DiffReviewDataRule"/>
+    </extensions>
+
+    <applicationListeners>
+        <listener class="org.willcodes.bitbrains.ui.diff.impl.CloseDiffTabsOnUnload"
+                  topic="com.intellij.ide.plugins.DynamicPluginListener"/>
+    </applicationListeners>
+
+    <actions resource-bundle="messages.UiDiffBundle">
+        <action id="BitBrains.Diff.NextThread"
+                class="org.willcodes.bitbrains.ui.diff.impl.NextThreadAction"
+                icon="AllIcons.Actions.FindAndShowNextMatches"/>
+        <action id="BitBrains.Diff.PreviousThread"
+                class="org.willcodes.bitbrains.ui.diff.impl.PreviousThreadAction"
+                icon="AllIcons.Actions.FindAndShowPrevMatches"/>
+        <action id="BitBrains.Diff.ShowAllThreads"
+                class="org.willcodes.bitbrains.ui.diff.impl.ShowAllThreadsAction"/>
+        <action id="BitBrains.Diff.ShowUnresolvedThreads"
+                class="org.willcodes.bitbrains.ui.diff.impl.ShowUnresolvedThreadsAction"/>
+        <action id="BitBrains.Diff.HideThreads"
+                class="org.willcodes.bitbrains.ui.diff.impl.HideThreadsAction"/>
+        <action id="BitBrains.Diff.ShowOutdatedThreads"
+                class="org.willcodes.bitbrains.ui.diff.impl.ShowOutdatedThreadsAction"/>
+        <group id="BitBrains.Diff.ThreadVisibility" popup="true" icon="AllIcons.Toolwindows.ToolWindowMessages">
+            <reference ref="BitBrains.Diff.ShowAllThreads"/>
+            <reference ref="BitBrains.Diff.ShowUnresolvedThreads"/>
+            <reference ref="BitBrains.Diff.HideThreads"/>
+            <separator/>
+            <reference ref="BitBrains.Diff.ShowOutdatedThreads"/>
+        </group>
+        <action id="BitBrains.Diff.Reload"
+                class="org.willcodes.bitbrains.ui.diff.impl.ReloadFileAction"
+                icon="AllIcons.Actions.Refresh"/>
+        <action id="BitBrains.Diff.ToggleViewed"
+                class="org.willcodes.bitbrains.ui.diff.impl.ToggleFileViewedInDiffAction"
+                icon="AllIcons.Actions.Checked"/>
+        <action id="BitBrains.Diff.CommentOnSelection"
+                class="org.willcodes.bitbrains.ui.diff.impl.CommentOnSelectionAction"
+                icon="AllIcons.General.Balloon">
+            <add-to-group group-id="Diff.EditorPopupMenu" anchor="first"/>
+        </action>
+        <!-- The pull request diff's toolbar actions; the control of the unpublished drafts is added at the end. -->
+        <group id="BitBrains.Diff.Toolbar">
+            <reference ref="BitBrains.Diff.CommentOnSelection"/>
+            <reference ref="BitBrains.Diff.ToggleViewed"/>
+            <reference ref="BitBrains.Diff.Reload"/>
+            <reference ref="BitBrains.Diff.PreviousThread"/>
+            <reference ref="BitBrains.Diff.NextThread"/>
+            <reference ref="BitBrains.Diff.ThreadVisibility"/>
+        </group>
+    </actions>
+</idea-plugin>

@@ -1,0 +1,8 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.links.LinkParser"
+                            serviceImplementation="org.willcodes.bitbrains.core.links.impl.StrictLinkParser"/>
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.links.LinkFormatter"
+                            serviceImplementation="org.willcodes.bitbrains.core.links.impl.BuiltInServerLinkFormatter"/>
+    </extensions>
+</idea-plugin>

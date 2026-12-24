@@ -1,0 +1,21 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Tells the user when a Jira token could not be kept in the password store. -->
+        <notificationGroup id="BitBrains Jira" displayType="BALLOON"
+                           bundle="messages.UiJiraBundle" key="notification.group.jira"/>
+        <!-- The Jira page, a child of the Bitbucket page. -->
+        <projectConfigurable parentId="org.willcodes.bitbrains.settings"
+                             id="org.willcodes.bitbrains.settings.jira"
+                             instance="org.willcodes.bitbrains.ui.jira.impl.JiraSettingsConfigurable"
+                             nonDefaultProject="true"
+                             bundle="messages.UiJiraBundle"
+                             key="settings.title"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="org.willcodes.BitBrains">
+        <!-- Issue keys in comment bodies and descriptions become links to the configured Jira site. -->
+        <commentTextLinks implementation="org.willcodes.bitbrains.ui.jira.impl.JiraCommentTextLinks"/>
+        <!-- Issue keys of the title and branch names, on their own line below the details view's branches line. -->
+        <pullRequestDetailsSlot implementation="org.willcodes.bitbrains.ui.jira.impl.JiraDetailsSlotProvider" order="first"/>
+    </extensions>
+</idea-plugin>

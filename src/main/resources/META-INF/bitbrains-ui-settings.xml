@@ -1,0 +1,11 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- The root "Bitbucket" page under Version Control; every other BitBrains page names it as parentId. -->
+        <projectConfigurable parentId="project.propVCSSupport.Mappings"
+                             id="org.willcodes.bitbrains.settings"
+                             instance="org.willcodes.bitbrains.ui.settings.BitbucketSettingsConfigurable"
+                             nonDefaultProject="true"
+                             bundle="messages.UiSettingsBundle"
+                             key="settings.root.title"/>
+    </extensions>
+</idea-plugin>

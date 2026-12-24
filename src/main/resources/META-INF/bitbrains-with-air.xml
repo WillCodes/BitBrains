@@ -1,0 +1,7 @@
+<!-- Loaded only when the Air plugin is installed and enabled. -->
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Opens Air's agent prompt with a prepared review request. -->
+        <applicationService serviceImplementation="org.willcodes.bitbrains.compat.air.AirHandoff"/>
+    </extensions>
+</idea-plugin>

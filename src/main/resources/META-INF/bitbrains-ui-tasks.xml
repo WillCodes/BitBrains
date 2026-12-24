@@ -1,0 +1,12 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="org.willcodes.BitBrains">
+        <!-- Task rows under each comment and an "Add task" control in its actions, wherever comments are written. -->
+        <commentActions implementation="org.willcodes.bitbrains.ui.tasks.impl.TaskCommentActionsContributor"/>
+        <!-- The tasks panel in the details view, after what blocks a merge. -->
+        <pullRequestDetailsSlot implementation="org.willcodes.bitbrains.ui.tasks.impl.TasksDetailsSlotProvider" order="last"/>
+    </extensions>
+
+    <actions resource-bundle="messages.UiTasksBundle">
+        <action id="BitBrains.Tasks.New" class="org.willcodes.bitbrains.ui.tasks.impl.NewTaskAction"/>
+    </actions>
+</idea-plugin>

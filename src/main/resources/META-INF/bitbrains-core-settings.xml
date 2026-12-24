@@ -1,0 +1,9 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="org.willcodes.bitbrains.core.settings.BitBrainsSettings"/>
+        <applicationService serviceImplementation="org.willcodes.bitbrains.core.settings.ExperimentalSettings"/>
+        <applicationService serviceImplementation="org.willcodes.bitbrains.core.settings.NotificationSettings"/>
+        <applicationService serviceImplementation="org.willcodes.bitbrains.core.settings.AgentPermissionSettings"/>
+        <applicationService serviceImplementation="org.willcodes.bitbrains.core.settings.JiraSettings"/>
+    </extensions>
+</idea-plugin>

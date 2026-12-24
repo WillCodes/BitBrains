@@ -1,0 +1,7 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.localstate.LocalStateStore"
+                            serviceImplementation="org.willcodes.bitbrains.core.localstate.impl.LocalStateStoreImpl"/>
+        <postStartupActivity implementation="org.willcodes.bitbrains.core.localstate.impl.LocalStateStartupActivity"/>
+    </extensions>
+</idea-plugin>

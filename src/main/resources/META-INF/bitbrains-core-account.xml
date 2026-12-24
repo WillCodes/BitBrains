@@ -1,0 +1,15 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="org.willcodes.bitbrains.core.account.impl.AccountStore"/>
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.account.AccountRegistry"
+                            serviceImplementation="org.willcodes.bitbrains.core.account.impl.AccountRegistryImpl"/>
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.account.AccountManagement"
+                            serviceImplementation="org.willcodes.bitbrains.core.account.impl.AccountManagementImpl"/>
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.account.CredentialsProvider"
+                            serviceImplementation="org.willcodes.bitbrains.core.account.impl.CredentialsProviderImpl"/>
+        <projectService serviceInterface="org.willcodes.bitbrains.core.account.DefaultAccountSetting"
+                        serviceImplementation="org.willcodes.bitbrains.core.account.impl.DefaultAccountSettingImpl"/>
+        <projectService serviceInterface="org.willcodes.bitbrains.core.account.RepositoryResolver"
+                        serviceImplementation="org.willcodes.bitbrains.core.account.impl.RepositoryResolverImpl"/>
+    </extensions>
+</idea-plugin>

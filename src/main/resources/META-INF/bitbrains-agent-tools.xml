@@ -1,0 +1,17 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Every agent tool, independent of any agent protocol; protocol adapters read it. -->
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.agent.AgentToolRegistry"
+                            serviceImplementation="org.willcodes.bitbrains.agent.tools.impl.AgentToolRegistryService"/>
+        <!-- What agents made on Bitbucket, for the views to mark. -->
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.agent.AgentMadeItems"
+                            serviceImplementation="org.willcodes.bitbrains.agent.tools.impl.RecentAgentMadeItems"/>
+        <!-- Holds the switch for every AI feature, so it exists whether or not agents can connect. -->
+        <projectConfigurable parentId="org.willcodes.bitbrains.settings"
+                             id="org.willcodes.bitbrains.settings.agents"
+                             instance="org.willcodes.bitbrains.agent.tools.impl.AgentToolsConfigurable"
+                             nonDefaultProject="true"
+                             bundle="messages.AgentToolsBundle"
+                             key="settings.title"/>
+    </extensions>
+</idea-plugin>

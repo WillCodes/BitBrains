@@ -1,0 +1,98 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <projectService serviceInterface="org.willcodes.bitbrains.ui.actions.ReviewActions"
+                        serviceImplementation="org.willcodes.bitbrains.ui.actions.impl.ProjectReviewActions"/>
+        <notificationGroup id="BitBrains Actions" displayType="BALLOON"
+                           bundle="messages.UiActionsBundle" key="notification.group.actions"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="org.willcodes.BitBrains">
+        <pullRequestDetailsSlot implementation="org.willcodes.bitbrains.ui.actions.impl.ActionsDetailsSlots"/>
+        <!-- A published comment's link actions, in the header of each comment in the timeline and the diff. -->
+        <commentActions implementation="org.willcodes.bitbrains.ui.actions.impl.CommentLinkActionsContributor"/>
+    </extensions>
+
+    <actions resource-bundle="messages.UiActionsBundle">
+        <action id="BitBrains.Actions.Approve" class="org.willcodes.bitbrains.ui.actions.impl.ApproveAction"
+                icon="org.willcodes.bitbrains.ui.icons.ReviewIcons.APPROVED"/>
+        <action id="BitBrains.Actions.RemoveApproval" class="org.willcodes.bitbrains.ui.actions.impl.RemoveApprovalAction"
+                icon="AllIcons.Actions.Rollback"/>
+        <action id="BitBrains.Actions.RequestChanges" class="org.willcodes.bitbrains.ui.actions.impl.RequestChangesAction"
+                icon="org.willcodes.bitbrains.ui.icons.ReviewIcons.CHANGES_REQUESTED"/>
+        <action id="BitBrains.Actions.RemoveChangeRequest" class="org.willcodes.bitbrains.ui.actions.impl.RemoveChangeRequestAction"
+                icon="AllIcons.Actions.Rollback"/>
+        <action id="BitBrains.Actions.SubmitReview" class="org.willcodes.bitbrains.ui.actions.impl.SubmitReviewAction"
+                icon="org.willcodes.bitbrains.ui.icons.ReviewIcons.PUBLISH"/>
+        <action id="BitBrains.Actions.Merge" class="org.willcodes.bitbrains.ui.actions.impl.MergeAction"
+                icon="AllIcons.Vcs.Merge"/>
+        <action id="BitBrains.Actions.Decline" class="org.willcodes.bitbrains.ui.actions.impl.DeclineAction"
+                icon="AllIcons.Actions.Cancel"/>
+        <action id="BitBrains.Actions.Reopen" class="org.willcodes.bitbrains.ui.actions.impl.ReopenAction"
+                icon="AllIcons.Actions.Restart"/>
+        <action id="BitBrains.Actions.MarkReady" class="org.willcodes.bitbrains.ui.actions.impl.MarkReadyAction"
+                icon="AllIcons.Actions.Resume"/>
+        <action id="BitBrains.Actions.ConvertToDraft" class="org.willcodes.bitbrains.ui.actions.impl.ConvertToDraftAction"
+                icon="AllIcons.Actions.Pause"/>
+        <action id="BitBrains.Actions.OpenInBrowser" class="org.willcodes.bitbrains.ui.actions.impl.OpenInBrowserAction"
+                icon="AllIcons.General.Web"/>
+        <action id="BitBrains.Actions.CopyLink" class="org.willcodes.bitbrains.ui.actions.impl.CopyLinkAction"
+                icon="AllIcons.Actions.Copy"/>
+        <action id="BitBrains.Actions.OpenCommentInBrowser" class="org.willcodes.bitbrains.ui.actions.impl.OpenCommentInBrowserAction"
+                icon="AllIcons.General.Web"/>
+        <action id="BitBrains.Actions.CopyCommentLink" class="org.willcodes.bitbrains.ui.actions.impl.CopyCommentLinkAction"
+                icon="AllIcons.Actions.Copy"/>
+
+        <!-- The review actions in the details view's header, all icons: the verdicts, decline, copying the link,
+             and submitting the drafts, last so that no button moves as it comes and goes or its number gets wider.
+             Opening it in the browser is in the row of the title. Merge and changing between draft and ready are the
+             details view's own buttons at the bottom. -->
+        <group id="BitBrains.Actions.Review">
+            <reference ref="BitBrains.Actions.Approve"/>
+            <reference ref="BitBrains.Actions.RemoveApproval"/>
+            <reference ref="BitBrains.Actions.RequestChanges"/>
+            <reference ref="BitBrains.Actions.RemoveChangeRequest"/>
+            <reference ref="BitBrains.Actions.Decline"/>
+            <reference ref="BitBrains.Actions.Reopen"/>
+            <separator/>
+            <reference ref="BitBrains.Actions.CopyLink"/>
+            <reference ref="BitBrains.Actions.SubmitReview"/>
+        </group>
+
+        <!-- The unpublished drafts with their number, at the end of the pull request diff's toolbar, so that the
+             buttons before it stay in their places as it comes and goes. -->
+        <group id="BitBrains.Actions.Drafts" class="org.willcodes.bitbrains.ui.actions.impl.UnsentDraftsGroup"
+               popup="true" icon="org.willcodes.bitbrains.ui.icons.ReviewIcons.PUBLISH">
+            <reference ref="BitBrains.Review.TriageDrafts"/>
+            <reference ref="BitBrains.Actions.SubmitReview"/>
+            <add-to-group group-id="BitBrains.Diff.Toolbar" anchor="last"/>
+        </group>
+
+        <!-- A published comment's link actions, shown from the comment's "More options" control. -->
+        <group id="BitBrains.Actions.CommentLinks">
+            <reference ref="BitBrains.Actions.OpenCommentInBrowser"/>
+            <reference ref="BitBrains.Actions.CopyCommentLink"/>
+        </group>
+
+        <!-- The branch actions on the details view's branches line. -->
+        <group id="BitBrains.Actions.Branch" class="org.willcodes.bitbrains.ui.actions.impl.BranchActionsGroup"/>
+
+        <!-- The pull request list's context menu. -->
+        <group id="BitBrains.Actions.ListPopup">
+            <reference ref="BitBrains.Actions.Approve"/>
+            <reference ref="BitBrains.Actions.RemoveApproval"/>
+            <reference ref="BitBrains.Actions.RequestChanges"/>
+            <reference ref="BitBrains.Actions.RemoveChangeRequest"/>
+            <separator/>
+            <reference ref="BitBrains.Actions.Merge"/>
+            <reference ref="BitBrains.Actions.Decline"/>
+            <reference ref="BitBrains.Actions.Reopen"/>
+            <reference ref="BitBrains.Actions.MarkReady"/>
+            <reference ref="BitBrains.Actions.ConvertToDraft"/>
+            <separator/>
+            <reference ref="BitBrains.Actions.Branch"/>
+            <separator/>
+            <reference ref="BitBrains.Actions.OpenInBrowser"/>
+            <reference ref="BitBrains.Actions.CopyLink"/>
+        </group>
+    </actions>
+</idea-plugin>

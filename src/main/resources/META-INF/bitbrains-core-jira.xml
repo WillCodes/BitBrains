@@ -1,0 +1,14 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- The configured Jira connection and its token in the IDE's credential store. -->
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.jira.JiraConnection"
+                            serviceImplementation="org.willcodes.bitbrains.core.jira.impl.JiraConnectionService"/>
+        <!-- Which site and email this machine holds a token for, and removing it once another one is configured. -->
+        <applicationService serviceImplementation="org.willcodes.bitbrains.core.jira.impl.LocalJiraTokenPlaces"/>
+        <applicationService serviceImplementation="org.willcodes.bitbrains.core.jira.impl.JiraTokenCleanup"/>
+        <postStartupActivity implementation="org.willcodes.bitbrains.core.jira.impl.JiraTokenCleanupActivity"/>
+        <!-- Issues read from the Jira site for hover cards, fetched when asked for and kept for a while. -->
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.jira.JiraIssueCache"
+                            serviceImplementation="org.willcodes.bitbrains.core.jira.impl.JiraIssueCacheService"/>
+    </extensions>
+</idea-plugin>

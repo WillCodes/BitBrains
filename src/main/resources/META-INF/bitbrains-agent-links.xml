@@ -1,0 +1,17 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceInterface="org.willcodes.bitbrains.agent.links.LinkOpener"
+                            serviceImplementation="org.willcodes.bitbrains.agent.links.impl.ProjectLinkOpener"/>
+        <!-- Links of this plugin clicked inside the IDE open their place without the browser. -->
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.links.InIdeLinks"
+                            serviceImplementation="org.willcodes.bitbrains.agent.links.impl.OpenerInIdeLinks"/>
+        <!-- http://localhost:<port>/api/bitbrains/... on the IDE's built-in web server. Asked first, so a link is answered
+             by this handler alone: other handlers may fail on a request they cannot decode. -->
+        <httpRequestHandler implementation="org.willcodes.bitbrains.agent.links.impl.LinkHttpRequestHandler" order="first"/>
+        <!-- jetbrains://<product>/bitbrains/... -->
+        <jbProtocolCommand implementation="org.willcodes.bitbrains.agent.links.impl.LinkProtocolCommand"/>
+        <!-- Says when no open project can follow a link. -->
+        <notificationGroup id="BitBrains Link Requests" displayType="BALLOON"
+                           bundle="messages.AgentLinksBundle" key="notification.group.link.requests"/>
+    </extensions>
+</idea-plugin>

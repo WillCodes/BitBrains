@@ -1,0 +1,7 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="BitBrains Accounts" displayType="STICKY_BALLOON"
+                           bundle="messages.UiAccountBundle" key="notification.group.accounts"/>
+        <postStartupActivity implementation="org.willcodes.bitbrains.ui.account.impl.ReauthenticationStartup"/>
+    </extensions>
+</idea-plugin>

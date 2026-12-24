@@ -1,0 +1,6 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.media.PublicImages"
+                            serviceImplementation="org.willcodes.bitbrains.core.media.impl.PublicImagesImpl"/>
+    </extensions>
+</idea-plugin>

@@ -1,0 +1,10 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.sync.PollingScheduler"
+                            serviceImplementation="org.willcodes.bitbrains.core.sync.impl.PollingSchedulerImpl"/>
+        <!-- What polls told already, so a restart tells nothing twice; kept on this machine only. -->
+        <applicationService serviceImplementation="org.willcodes.bitbrains.core.sync.impl.PersistentPollMarks"/>
+        <!-- Each open project's repository is polled through its account. -->
+        <postStartupActivity implementation="org.willcodes.bitbrains.core.sync.impl.PollingStartupActivity"/>
+    </extensions>
+</idea-plugin>

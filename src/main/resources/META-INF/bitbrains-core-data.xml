@@ -1,0 +1,15 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.data.AccountVerifier"
+                            serviceImplementation="org.willcodes.bitbrains.core.data.impl.AccountVerifierImpl"/>
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.data.RepositoryService"
+                            serviceImplementation="org.willcodes.bitbrains.core.data.impl.RepositoryServiceImpl"/>
+        <projectService serviceInterface="org.willcodes.bitbrains.core.data.PullRequestListService"
+                        serviceImplementation="org.willcodes.bitbrains.core.data.impl.PullRequestListServiceImpl"/>
+        <projectService serviceInterface="org.willcodes.bitbrains.core.data.PullRequestSessions"
+                        serviceImplementation="org.willcodes.bitbrains.core.data.impl.PullRequestSessionsImpl"/>
+        <!-- One verdict, merge or decline at a time per pull request, from the review views and agents alike. -->
+        <projectService serviceInterface="org.willcodes.bitbrains.core.data.PullRequestActionRunner"
+                        serviceImplementation="org.willcodes.bitbrains.core.data.impl.PullRequestActionRunnerImpl"/>
+    </extensions>
+</idea-plugin>

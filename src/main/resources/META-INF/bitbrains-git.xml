@@ -1,0 +1,48 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="BitBrains Git" displayType="BALLOON"
+                           bundle="messages.GitIntegrationBundle" key="notification.group.git"/>
+        <notificationGroup id="BitBrains Push" displayType="BALLOON"
+                           bundle="messages.GitIntegrationBundle" key="notification.group.push"/>
+        <projectConfigurable parentId="org.willcodes.bitbrains.settings"
+                             id="org.willcodes.bitbrains.settings.git"
+                             instance="org.willcodes.bitbrains.git.impl.GitIntegrationConfigurable"
+                             nonDefaultProject="true"
+                             bundle="messages.GitIntegrationBundle"
+                             key="settings.title"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="Git4Idea">
+        <!-- Shows the open pull request of the current branch in the branch widget. -->
+        <gitCurrentBranchPresenter implementation="org.willcodes.bitbrains.git.impl.BitbucketBranchPresenter"/>
+    </extensions>
+
+    <projectListeners>
+        <listener class="org.willcodes.bitbrains.git.impl.PushPromptListener" topic="git4idea.push.GitPushListener"/>
+    </projectListeners>
+
+    <actions resource-bundle="messages.GitIntegrationBundle">
+        <!-- Pull request actions: the pull request comes from the context (a view provides its review key). -->
+        <action id="BitBrains.Git.CheckoutBranch"
+                class="org.willcodes.bitbrains.git.impl.CheckoutBranchAction"
+                icon="AllIcons.Vcs.Branch"/>
+        <action id="BitBrains.Git.OpenInWorktree"
+                class="org.willcodes.bitbrains.git.impl.OpenInWorktreeAction"
+                icon="com.intellij.vcs.git.icons.GitIcons.Worktree"/>
+        <!-- The icon of the IDE's own "Update Selected Branch"; the merge icon is the pull request's Merge action. -->
+        <action id="BitBrains.Git.UpdateFromTarget"
+                class="org.willcodes.bitbrains.git.impl.UpdateFromTargetAction"
+                icon="AllIcons.Actions.CheckOut">
+            <add-to-group group-id="Git.Experimental.Branch.Popup.Actions" anchor="last"/>
+        </action>
+        <!-- Creates a Bitbucket repository for the project, adds it as a remote and pushes the current branch. -->
+        <action id="BitBrains.Git.ShareProject" class="org.willcodes.bitbrains.git.impl.ShareProjectAction">
+            <add-to-group group-id="Vcs.Import"/>
+            <add-to-group group-id="Vcs.ToolbarWidget.ShareProject"/>
+        </action>
+        <!-- The branch popup's entries for the current branch's pull requests. -->
+        <group id="BitBrains.Git.CurrentBranchPullRequests" class="org.willcodes.bitbrains.git.impl.CurrentBranchPullRequestsGroup">
+            <add-to-group group-id="Git.Experimental.Branch.Popup.Actions" anchor="last"/>
+        </group>
+    </actions>
+</idea-plugin>

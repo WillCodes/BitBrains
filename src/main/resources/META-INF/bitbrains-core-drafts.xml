@@ -1,0 +1,12 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.drafts.DraftStore"
+                            serviceImplementation="org.willcodes.bitbrains.core.drafts.impl.DraftStoreImpl"/>
+        <applicationService serviceInterface="org.willcodes.bitbrains.core.drafts.AnchorRemapper"
+                            serviceImplementation="org.willcodes.bitbrains.core.drafts.impl.AnchorRemapperImpl"/>
+        <projectService serviceInterface="org.willcodes.bitbrains.core.drafts.DraftPublisher"
+                        serviceImplementation="org.willcodes.bitbrains.core.drafts.impl.DraftPublisherImpl"/>
+        <projectService serviceImplementation="org.willcodes.bitbrains.core.drafts.impl.DraftSessionWatcher"/>
+        <postStartupActivity implementation="org.willcodes.bitbrains.core.drafts.impl.DraftsStartupActivity"/>
+    </extensions>
+</idea-plugin>

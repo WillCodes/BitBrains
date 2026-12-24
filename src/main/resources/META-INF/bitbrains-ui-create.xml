@@ -1,0 +1,22 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="BitBrains Create" displayType="BALLOON"
+                           bundle="messages.UiCreateBundle" key="notification.group.create"/>
+    </extensions>
+
+    <applicationListeners>
+        <listener class="org.willcodes.bitbrains.ui.create.impl.ClosePreviewTabsOnUnload"
+                  topic="com.intellij.ide.plugins.DynamicPluginListener"/>
+    </applicationListeners>
+
+    <actions resource-bundle="messages.UiCreateBundle">
+        <!-- Opens the create view as a tab of the pull requests tool window. No default shortcut; one can be assigned in the keymap. -->
+        <action id="BitBrains.Create.PullRequest"
+                class="org.willcodes.bitbrains.ui.create.impl.CreatePullRequestAction"
+                icon="AllIcons.General.Add">
+            <add-to-group group-id="Git.Menu"/>
+            <add-to-group group-id="BitBrains.ToolWindow.Gear"/>
+            <add-to-group group-id="BitBrains.ToolWindow.Toolbar"/>
+        </action>
+    </actions>
+</idea-plugin>

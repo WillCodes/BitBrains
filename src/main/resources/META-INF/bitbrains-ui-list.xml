@@ -1,0 +1,14 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="BitBrains Local State" displayType="BALLOON"
+                           bundle="messages.UiListBundle" key="notification.group.local.state"/>
+    </extensions>
+    <actions resource-bundle="messages.UiListBundle">
+        <action id="BitBrains.List.Refresh"
+                class="org.willcodes.bitbrains.ui.list.impl.RefreshPullRequestListAction"
+                icon="AllIcons.Actions.Refresh"/>
+        <action id="BitBrains.List.OpenOnBitbucket"
+                class="org.willcodes.bitbrains.ui.list.impl.OpenPullRequestsOnBitbucketAction"
+                icon="AllIcons.General.Web"/>
+    </actions>
+</idea-plugin>

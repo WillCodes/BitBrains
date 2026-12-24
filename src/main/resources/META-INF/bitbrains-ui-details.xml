@@ -1,0 +1,59 @@
+<idea-plugin>
+    <extensionPoints>
+        <!-- Adds parts to the pull request details view: review actions, branch actions, merge checks, timeline. -->
+        <extensionPoint name="pullRequestDetailsSlot"
+                        interface="org.willcodes.bitbrains.ui.details.PullRequestDetailsSlotProvider"
+                        dynamic="true"/>
+        <!-- Opens the diff of a file chosen in the changed-files tree; the first registered opener is used. -->
+        <extensionPoint name="pullRequestDiffOpener"
+                        interface="org.willcodes.bitbrains.ui.details.PullRequestDiffOpener"
+                        dynamic="true"/>
+        <!-- Shows a comment a link or task asks for where the conversation is read; the first registered opener is used. -->
+        <extensionPoint name="pullRequestCommentOpener"
+                        interface="org.willcodes.bitbrains.ui.details.PullRequestCommentOpener"
+                        dynamic="true"/>
+        <!-- Viewed and discussion markers on the files of the changed-files tree. -->
+        <extensionPoint name="changedFileMarkers"
+                        interface="org.willcodes.bitbrains.ui.details.ChangedFileMarkersProvider"
+                        dynamic="true"/>
+    </extensionPoints>
+
+    <extensions defaultExtensionNs="org.willcodes.BitBrains">
+        <pullRequestTabContent implementation="org.willcodes.bitbrains.ui.details.impl.PullRequestDetailsTabContentFactory"/>
+        <changedFileMarkers implementation="org.willcodes.bitbrains.ui.details.impl.LocalViewedFilesProvider"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceInterface="org.willcodes.bitbrains.ui.details.SectionChoices"
+                            serviceImplementation="org.willcodes.bitbrains.ui.details.LocalSectionChoices"/>
+    </extensions>
+
+    <actions resource-bundle="messages.UiDetailsBundle">
+        <action id="BitBrains.Details.Refresh"
+                class="org.willcodes.bitbrains.ui.details.impl.RefreshDetailsAction"
+                icon="AllIcons.Actions.Refresh"/>
+        <action id="BitBrains.Details.Edit"
+                class="org.willcodes.bitbrains.ui.details.impl.EditPullRequestAction"
+                icon="AllIcons.Actions.Edit"/>
+        <action id="BitBrains.Details.GroupByDirectory"
+                class="org.willcodes.bitbrains.ui.details.impl.GroupByDirectoryAction"
+                icon="AllIcons.Actions.GroupByPackage"/>
+        <action id="BitBrains.Details.ToggleViewed"
+                class="org.willcodes.bitbrains.ui.details.impl.ToggleFilesViewedAction"
+                icon="AllIcons.Actions.Checked"/>
+        <!-- The toolbar above the changed-files tree; other components add their actions here. -->
+        <group id="BitBrains.Details.ChangedFiles.Toolbar">
+            <reference ref="BitBrains.Details.GroupByDirectory"/>
+            <reference ref="BitBrains.Details.ToggleViewed"/>
+        </group>
+        <!-- Opens the selected changed files in the editor; the same shortcut as the IDE's Jump to Source. -->
+        <action id="BitBrains.Details.JumpToSource"
+                class="org.willcodes.bitbrains.ui.details.impl.JumpToSourceAction"
+                icon="AllIcons.Actions.EditSource"
+                use-shortcut-of="EditSource"/>
+        <!-- The context menu of the changed-files tree; other components add their actions here. -->
+        <group id="BitBrains.Details.ChangedFiles.Popup">
+            <reference ref="BitBrains.Details.JumpToSource"/>
+        </group>
+    </actions>
+</idea-plugin>

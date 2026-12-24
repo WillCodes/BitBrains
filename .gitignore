@@ -1,0 +1,52 @@
+# Gradle (build output only at the project and build-logic roots, so packages named `build` are kept)
+.gradle/
+/build/
+/buildSrc/build/
+/buildSrc/.gradle/
+/buildSrc/.kotlin/
+
+# Kotlin compiler sessions
+.kotlin/
+
+# IntelliJ Platform Gradle Plugin (downloaded IDEs, sandbox)
+.intellijPlatform/
+
+# JetBrains IDE project files (shared run configurations in .run/ are kept)
+.idea/
+*.iml
+/out/
+
+# Markdown files (generated docs/notes are kept out of the repo)
+*.md
+!CHANGELOG.md
+!/README.md
+# Markdown bundled with the plugin is part of the build
+!src/main/**/*.md
+
+# Test files (kept local only)
+src/test/
+src/*Test/
+
+# Compiled / packaged output
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.war
+
+# Logs and test reports
+*.log
+TEST*.xml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Agent worktrees and local agent settings
+.worktrees/
+.claude/
+
+# Local helper scripts
+/tools/dev/
+
+# Local documents and notes
+/docs/

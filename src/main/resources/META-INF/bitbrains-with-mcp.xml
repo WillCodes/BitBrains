@@ -1,0 +1,14 @@
+<!-- Loaded only when the MCP Server plugin is installed and enabled. -->
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Says the MCP Server plugin is loaded, for code outside this descriptor. -->
+        <applicationService serviceImplementation="org.willcodes.bitbrains.compat.mcp.McpServerPresence"/>
+        <mcpServer.mcpToolsProvider implementation="org.willcodes.bitbrains.compat.mcp.BitBrainsMcpToolsProvider"/>
+        <!-- Last, so no other filter shows again a tool this one hides. -->
+        <mcpServer.mcpToolFilterProvider implementation="org.willcodes.bitbrains.compat.mcp.BitBrainsMcpToolFilterProvider"
+                                         order="last"/>
+        <!-- What agents did on Bitbucket; only agents connected through MCP act. -->
+        <notificationGroup id="BitBrains Agents" displayType="BALLOON"
+                           bundle="messages.AgentToolsBundle" key="notification.group"/>
+    </extensions>
+</idea-plugin>

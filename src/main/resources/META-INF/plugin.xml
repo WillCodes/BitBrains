@@ -1,0 +1,66 @@
+<idea-plugin xmlns:xi="http://www.w3.org/2001/XInclude">
+    <id>org.willcodes.BitBrains</id>
+    <name>BitBrains</name>
+    <vendor>willcodes</vendor>
+
+    <description><![CDATA[
+        Review pull requests of Bitbucket Cloud inside the IDE: browse and filter pull requests, read and write
+        comments and tasks in the diff and the editor, approve, request changes and merge, and keep comments
+        as local drafts until you publish them. Support for Bitbucket Data Center is experimental: it has not yet
+        been tried on a real server.<br>
+        Optionally, AI agents connected to the IDE's MCP server can read pull requests and write draft
+        comments for you to review; anything that leaves the machine is off by default and asks first.
+        ]]></description>
+
+    <dependencies>
+        <plugin id="Git4Idea"/>
+        <module name="intellij.platform.collaborationTools"/>
+        <module name="intellij.platform.collaborationTools.shared"/>
+        <module name="intellij.platform.collaborationTools.auth"/>
+        <module name="intellij.platform.collaborationTools.auth.base"/>
+        <module name="intellij.platform.vcs"/>
+        <module name="intellij.platform.vcs.impl"/>
+        <module name="intellij.platform.vcs.core"/>
+        <module name="intellij.platform.vcs.shared"/>
+        <module name="intellij.platform.vcs.impl.shared"/>
+        <module name="intellij.platform.vcs.log"/>
+        <module name="intellij.platform.vcs.dvcs"/>
+    </dependencies>
+
+    <!-- Agent tools are offered only when the MCP Server plugin is present and enabled. -->
+    <depends optional="true" config-file="bitbrains-with-mcp.xml">com.intellij.mcpServer</depends>
+    <!-- Starting a review chat in Air is offered only when the Air plugin is present and enabled. -->
+    <depends optional="true" config-file="bitbrains-with-air.xml">com.intellij.air</depends>
+
+    <xi:include href="/META-INF/bitbrains-core-api.xml"/>
+    <xi:include href="/META-INF/bitbrains-core-account.xml"/>
+    <xi:include href="/META-INF/bitbrains-core-data.xml"/>
+    <xi:include href="/META-INF/bitbrains-core-drafts.xml"/>
+    <xi:include href="/META-INF/bitbrains-core-localstate.xml"/>
+    <xi:include href="/META-INF/bitbrains-core-sync.xml"/>
+    <xi:include href="/META-INF/bitbrains-core-links.xml"/>
+    <xi:include href="/META-INF/bitbrains-core-settings.xml"/>
+    <xi:include href="/META-INF/bitbrains-core-jira.xml"/>
+    <xi:include href="/META-INF/bitbrains-core-media.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-account.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-settings.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-avatar.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-text.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-toolwindow.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-list.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-details.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-comment.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-timeline.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-diff.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-editor.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-tasks.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-review.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-actions.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-create.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-notifications.xml"/>
+    <xi:include href="/META-INF/bitbrains-ui-jira.xml"/>
+    <xi:include href="/META-INF/bitbrains-git.xml"/>
+    <xi:include href="/META-INF/bitbrains-agent-tools.xml"/>
+    <xi:include href="/META-INF/bitbrains-agent-links.xml"/>
+    <xi:include href="/META-INF/bitbrains-agent-handoff.xml"/>
+</idea-plugin>

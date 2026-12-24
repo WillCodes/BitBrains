@@ -1,0 +1,32 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Pull request timelines open as editor tabs of their own file system; tabs are not restored after a restart. -->
+        <virtualFileSystem key="bitbrains-timeline"
+                           implementationClass="org.willcodes.bitbrains.ui.timeline.impl.TimelineFileSystem"
+                           physical="false"/>
+        <fileEditorProvider implementation="org.willcodes.bitbrains.ui.timeline.impl.TimelineFileEditorProvider"/>
+        <fileIconProvider implementation="org.willcodes.bitbrains.ui.timeline.impl.TimelineFileIconProvider"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="org.willcodes.BitBrains">
+        <!-- A comment a link or task asks for opens in the pull request's timeline, scrolled to its thread. -->
+        <pullRequestCommentOpener implementation="org.willcodes.bitbrains.ui.timeline.impl.TimelineCommentOpener"/>
+    </extensions>
+
+    <projectListeners>
+        <listener class="org.willcodes.bitbrains.ui.timeline.impl.TimelineFileClosedListener"
+                  topic="com.intellij.openapi.fileEditor.FileEditorManagerListener"/>
+    </projectListeners>
+
+    <actions resource-bundle="messages.UiTimelineBundle">
+        <action id="BitBrains.Timeline.Open"
+                class="org.willcodes.bitbrains.ui.timeline.impl.OpenTimelineAction"
+                icon="AllIcons.Vcs.History"/>
+        <action id="BitBrains.Timeline.Refresh"
+                class="org.willcodes.bitbrains.ui.timeline.impl.RefreshTimelineAction"
+                icon="AllIcons.Actions.Refresh"/>
+        <action id="BitBrains.Timeline.ShowOutdated"
+                class="org.willcodes.bitbrains.ui.timeline.impl.ShowOutdatedTimelineThreadsAction"
+                icon="AllIcons.Actions.Show"/>
+    </actions>
+</idea-plugin>

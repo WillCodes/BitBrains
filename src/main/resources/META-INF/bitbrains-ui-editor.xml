@@ -1,0 +1,38 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Hands each new text editor to its project's in-editor review. -->
+        <editorFactoryListener implementation="org.willcodes.bitbrains.ui.editor.impl.EditorReviewListener"/>
+        <!-- The review mode indicator at the editor's top right, with its menu. -->
+        <iw.actionProvider implementation="org.willcodes.bitbrains.ui.editor.impl.ReviewModeIndicatorProvider"/>
+        <!-- The warnings across the top of an editor whose file's review is not shown, or not all of it. -->
+        <editorNotificationProvider implementation="org.willcodes.bitbrains.ui.editor.impl.ReviewWarningProvider"/>
+        <!-- Names the pull request to actions run in an editor that shows its review. -->
+        <uiDataRule implementation="org.willcodes.bitbrains.ui.editor.impl.EditorReviewDataRule"/>
+    </extensions>
+
+    <actions resource-bundle="messages.UiEditorBundle">
+        <action id="BitBrains.Editor.ToggleReviewMode"
+                class="org.willcodes.bitbrains.ui.editor.impl.ToggleReviewModeAction">
+            <!-- Also in the Git menu. -->
+            <add-to-group group-id="Git.MainMenu" anchor="last"/>
+        </action>
+        <action id="BitBrains.Editor.NextComment"
+                class="org.willcodes.bitbrains.ui.editor.impl.NextCommentAction"
+                icon="AllIcons.Actions.FindAndShowNextMatches"/>
+        <action id="BitBrains.Editor.PreviousComment"
+                class="org.willcodes.bitbrains.ui.editor.impl.PreviousCommentAction"
+                icon="AllIcons.Actions.FindAndShowPrevMatches"/>
+        <action id="BitBrains.Editor.NewComment"
+                class="org.willcodes.bitbrains.ui.editor.impl.NewCommentAction"
+                icon="AllIcons.General.Add"/>
+        <!-- The review entries of the editor's context menu; each hides itself where it does not apply. -->
+        <group id="BitBrains.Editor.Review">
+            <separator/>
+            <reference ref="BitBrains.Editor.NewComment"/>
+            <reference ref="BitBrains.Editor.PreviousComment"/>
+            <reference ref="BitBrains.Editor.NextComment"/>
+            <reference ref="BitBrains.Editor.ToggleReviewMode"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </group>
+    </actions>
+</idea-plugin>
