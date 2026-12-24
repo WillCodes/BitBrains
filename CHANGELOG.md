@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-24
+
 ### Added
 
 - Pull requests of Bitbucket Cloud in a tool window: list, search, filters, details, changed files, commits and timeline.
